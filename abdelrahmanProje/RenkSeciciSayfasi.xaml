@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="abdelrahmanProje.RenkSeciciSayfasi"
+             Title="Renk Paleti"
+             BackgroundColor="#EAECEE">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30">
+
+            <Label Text="RGB Renk Ayarlama Paneli" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#5D6D7E" />
+
+            <VerticalStackLayout Spacing="5">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Kirmizi Deger (R):" FontAttributes="Bold"/>
+                    <Label x:Name="RedLabel" Grid.Column="1" Text="96" FontAttributes="Bold" TextColor="Red"/>
+                </Grid>
+                <Slider x:Name="RedSlider" Maximum="255" Value="96" MinimumTrackColor="Red" ValueChanged="RgbSlider_ValueChanged"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Yesil Deger (G):" FontAttributes="Bold"/>
+                    <Label x:Name="GreenLabel" Grid.Column="1" Text="117" FontAttributes="Bold" TextColor="Green"/>
+                </Grid>
+                <Slider x:Name="GreenSlider" Maximum="255" Value="117" MinimumTrackColor="Green" ValueChanged="RgbSlider_ValueChanged"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Mavi Deger (B):" FontAttributes="Bold"/>
+                    <Label x:Name="BlueLabel" Grid.Column="1" Text="155" FontAttributes="Bold" TextColor="Blue"/>
+                </Grid>
+                <Slider x:Name="BlueSlider" Maximum="255" Value="155" MinimumTrackColor="Blue" ValueChanged="RgbSlider_ValueChanged"/>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*, Auto" Margin="0,20,0,0">
+                <Frame Grid.Column="0" Padding="10" BorderColor="#5D6D7E" CornerRadius="5" BackgroundColor="White">
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                        <Label Text="Hex Kodu:" FontAttributes="Bold"/>
+                        <Label x:Name="HexCodeLabel" Text="#60759B" FontAttributes="Bold" FontSize="18" TextColor="#5D6D7E"/>
+                    </HorizontalStackLayout>
+                </Frame>
+
+                <Button Grid.Column="1" Text="Kopyala" Clicked="KopyalaButton_Clicked" WidthRequest="100" BackgroundColor="#5D6D7E"/>
+            </Grid>
+
+            <Button Text="Rastgele Renk Uret" Clicked="RandomButton_Clicked" Margin="0,10,0,0" BackgroundColor="#2C3E50" TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
